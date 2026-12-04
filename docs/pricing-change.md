@@ -13,6 +13,6 @@ Requested December 4, 2026: USD29.99 per month for new subscriptions and existin
 
 ## Current verification
 
-All176 tests pass, including USD29.99 display, removal of the retired offer at the new price, migration idempotency, trial/billing-date preservation, no proration, and custom-schedule safeguards. Live price creation and subscription migration remain pending until Stripe write access succeeds. The connected account's existing Peak subscription is trialing; its trial end must be preserved.
+All176 tests pass, including USD29.99 display, removal of the retired offer at the new price, migration idempotency, trial/billing-date preservation, no proration, and custom-schedule safeguards. Completed December 4, 2026: production STRIPE_PRICE_ID now points to price_1Uj45uCBMBxLQBDxodlZLzHS and STRIPE_INTRO_OFFER_ENABLED=false. The normal production deployment is ready and /api/plan returns 2999 USD monthly with a 14-day trial. The existing subscriber was updated through the Stripe dashboard with the user submitting the final change. Verified subscription amount2999, no discounts, unchanged trial end and billing anchor, next invoice USD29.99 on December17, 2026. The update generated a zero-dollar invoice; no immediate charge.
 
 The explicit CLI maintenance script defaults to a dry run. It is never invoked by a normal deploy or a web request. Stripe's connected tools can perform the same scoped updates without exporting production credentials.
