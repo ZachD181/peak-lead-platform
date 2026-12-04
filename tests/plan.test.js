@@ -13,7 +13,7 @@ async function render(plan,ok=true){
   await vm.runInContext('loadSignupPlan()',context);
   return element.textContent;
 }
-test('signup displays actual monthly USD price',async()=>assert.equal(await render({amount:20000,currency:'usd',interval:'month',intervalCount:1}),'Then $200.00 / month (USD)'));
+test('signup displays actual monthly USD price',async()=>assert.equal(await render({amount:2999,currency:'usd',interval:'month',intervalCount:1}),'Then $29.99 / month (USD)'));
 test('signup handles a different configured price and interval',async()=>assert.equal(await render({amount:9900,currency:'usd',interval:'year',intervalCount:1}),'Then $99.00 / year (USD)'));
 test('signup does not invent a price when lookup fails',async()=>assert.match(await render(null,false),/temporarily unavailable/));
 test('signup rejects malformed plan data',async()=>assert.match(await render({amount:null,currency:'usd',interval:'month',intervalCount:1}),/temporarily unavailable/));

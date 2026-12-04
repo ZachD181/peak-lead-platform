@@ -1,0 +1,18 @@
+# USD29.99 monthly price transition
+
+Requested December 4, 2026: USD29.99 per month for new subscriptions and existing subscriptions at their next renewal. Keep the 14-day trial and included team invitations. Retire the USD99 introductory offer.
+
+## Publishing sequence
+
+1. In the connected live Stripe account, create an active USD2999-cent monthly licensed price for the existing Peak product `prod_V9giQnRLFRSeVg`. Lookup key: `peak_standard_usd_monthly_2999_v1`. Preserve existing tax settings.
+2. Set production STRIPE_PRICE_ID to the new price ID and STRIPE_INTRO_OFFER_ENABLED=false. A normal deployment activates these settings. Do not replace a deployment build command with billing mutations.
+3. Publish the prepared wording together with the checkout configuration. /api/plan must report amount2999, USD, month, intervalCount1 and trialDays14. New Checkout line items must reference the new price and have no introductory discount.
+4. Update each existing single-item Peak subscription to that price with proration_behavior=none and billing_cycle_anchor=unchanged. Preserve trial_end, cancellation settings and billing dates. Remove only the retired introductory discount, retaining unrelated discounts. Flag subscriptions with custom schedules or unusual items for individual review.
+5. Expire open Peak checkout sessions that still reference the old price, so a saved checkout cannot start a new USD200 subscription. Do not cancel completed subscriptions or change unrelated products.
+6. Verify the next invoice/renewal total and the live pricing, signup, billing, homepage FAQ and comparison pages.
+
+## Current verification
+
+All176 tests pass, including USD29.99 display, removal of the retired offer at the new price, migration idempotency, trial/billing-date preservation, no proration, and custom-schedule safeguards. Live price creation and subscription migration remain pending until Stripe write access succeeds. The connected account's existing Peak subscription is trialing; its trial end must be preserved.
+
+The explicit CLI maintenance script defaults to a dry run. It is never invoked by a normal deploy or a web request. Stripe's connected tools can perform the same scoped updates without exporting production credentials.

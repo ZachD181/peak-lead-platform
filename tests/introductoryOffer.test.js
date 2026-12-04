@@ -47,7 +47,7 @@ test('returning customers receive neither another trial nor an introductory coup
  const r=await checkout({returning:true});assert.equal(r.status,200);assert.equal(r.created.subscription_data.trial_period_days,undefined);assert.equal(r.created.discounts,undefined);assert.equal(r.created.metadata.introOffer,undefined);
 });
 test('after ten activations checkout clearly presents standard pricing',async()=>{
- const r=await checkout({exhausted:true});assert.equal(r.status,200);assert.equal(r.created.discounts,undefined);assert.equal(r.created.subscription_data.trial_period_days,14);assert.match(r.created.custom_text.submit.message,/then \$200\/month/);
+ const r=await checkout({exhausted:true});assert.equal(r.status,200);assert.equal(r.created.discounts,undefined);assert.equal(r.created.subscription_data.trial_period_days,14);assert.match(r.created.custom_text.submit.message,/monthly price shown in Checkout/);
 });
 test('coupon exhaustion race never silently creates a full-price replacement',async()=>{
  const r=await checkout({couponError:true});assert.equal(r.status,409);assert.equal(r.released,true);assert.match(r.body.error,/places have just filled/);
@@ -66,3 +66,6 @@ test('pricing shows both discounted months and regular price, then hides exhaust
  const available=await renderOffer({available:true,amount:9900,paidMonths:2,maxActivations:10});assert.match(available.text,/\$99.00.*first 2 paid months.*\$200.00/);assert.equal(available.terms.hidden,false);assert.equal(available.summary.hidden,false);
  const exhausted=await renderOffer({available:false,amount:9900,paidMonths:2,maxActivations:10});assert.equal(exhausted.text,'Then $200.00 / month (USD)');assert.equal(exhausted.terms.hidden,true);assert.equal(exhausted.summary.hidden,true);
 });
+
+
+test('retired introductory offer never applies to the USD29.99 monthly plan',async()=>{assert.equal(await getIntroductoryOffer({}, {...price,unit_amount:2999},{enabled:true,create:true}),null);});

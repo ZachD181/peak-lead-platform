@@ -854,7 +854,7 @@ const checkoutCustomer = existingStripeCustomerId
      ...(introOffer?.available ? { discounts: [{ coupon: INTRO_COUPON_ID }] } : {}),
      custom_text: { submit: { message: introOffer?.available
        ? "14 days free, then $99/month for your first two paid months, then $200/month. New businesses only; first 10 trial activations. Your offer is confirmed when Checkout completes. Renews automatically unless canceled before the next charge."
-       : "14 days free for eligible new businesses, then $200/month. Renews automatically unless canceled before the next charge. Returning subscribers do not receive another trial." } },
+       : "14 days free for eligible new businesses, then the monthly price shown in Checkout. Renews automatically unless canceled before the next charge. Returning subscribers do not receive another trial." } },
 
 ...checkoutCustomer,
       line_items: [
