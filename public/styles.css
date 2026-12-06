@@ -2305,3 +2305,7 @@ body[data-page="trust"] a:focus-visible { outline:2px solid var(--accent); outli
 .customer-proof figcaption { display:flex; flex-direction:column; gap:3px; margin-top:20px; }
 .customer-proof figcaption span { color:var(--muted); font-size:.9rem; }
 @media(max-width:650px) { .customer-proof { padding:24px; margin-bottom:32px; } }
+
+.customer-proof-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; }
+.customer-proof-grid figure { display:flex; flex-direction:column; justify-content:space-between; }
+@media(max-width:700px) { .customer-proof-grid { grid-template-columns:1fr; gap:28px; } }
